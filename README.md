@@ -5,10 +5,7 @@
 </p>
 
 > [!IMPORTANT]
-> This docker compose file has been only tested with the Dahua VTO2000A, and may not work with other models.
-
-Dahua MQTT publishes ring presses from Dahua Intercoms as MQTT events.
-
+> This docker compose file has only been tested with the Dahua VTO2000A, meaning it may not work with your specific model.
 # Environment Variables
 
 - ```VTO_BASE_URL```: Your VTO's IP address
@@ -46,15 +43,15 @@ while (true) {
 ```
 Then, press the call button for your apartment and look for an event that looks like this:
 ```
-Code=CallNoAnswered;action=Start;index=9902;data={
-   "CallID" : "9",
+Code=CallNoAnswered;action=Start;index=[NUMBER];data={
+   "CallID" : "[CALL_ID]",
    "IsEncryptedStream" : false,
-   "LockNum" : 2,
+   "LockNum" : [LOCK_NUM],
    "SupportPaas" : false,
-   "TCPPort" : 37777
+   "TCPPort" : [PORT]
 }
 ```
 > [!NOTE]
-> While the event's name may contain ```CallNoAnswered```, it fires immediately when the call button is pressed, not after the call has been ignored.
+> While the event's name may be ```CallNoAnswered```, it will immediately when the call button is pressed.
 
 Your apartment's number is the ```index``` shown there.
